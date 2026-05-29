@@ -1,0 +1,6 @@
+{
+  "name": "Obsidian Dread",
+  "description": "Un juego de supervivencia 2D de terror ambientado en un sector hostil. Esquiva a los asesinos que aparecen progresivamente sobre un mapa cuadrado, recolecta suministros para tu inventario y sobrevive todo el tiempo que puedas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

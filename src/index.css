@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display-horror: "Anybody", sans-serif;
+  --font-status-code: "JetBrains Mono", monospace;
+  --font-label-caps: "JetBrains Mono", monospace;
+  
+  --color-primary: #ffb4a8;
+  --color-on-primary: #690000;
+  --color-primary-container: #990000;
+  --color-on-primary-container: #ffa092;
+  --color-background: #0e0e0e;
+  --color-surface: #131313;
+  --color-surface-container: #201f1f;
+  --color-outline: #ab8983;
+  --color-outline-variant: #5b403c;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-on-surface-variant: #e4beb8;
+  --color-on-primary-fixed-variant: #930000;
+  
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Atmospheric Survival-Horror Utilities */
+@layer utilities {
+  @keyframes flicker {
+    0% { opacity: 0.95; }
+    4% { opacity: 0.45; }
+    8% { opacity: 0.95; }
+    12% { opacity: 0.8; }
+    16% { opacity: 0.25; }
+    20% { opacity: 0.95; }
+    80% { opacity: 0.95; }
+    88% { opacity: 0.6; }
+    100% { opacity: 0.95; }
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+
+  @keyframes pulse-red {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px #930000; }
+    50% { opacity: 0.85; text-shadow: 0 0 25px #ffb4a8; }
+  }
+
+  .flicker-effect {
+    animation: flicker 4s infinite;
+  }
+
+  .scanline-overlay {
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4) 51%);
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  .vignette {
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.95) 100%);
+    pointer-events: none;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 180, 168, 0.5);
+  }
+
+  .glow-text-red {
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.61);
+  }
+
+  .arena-frame {
+    border: 1px solid #5b403c;
+    box-shadow: inset 0 0 80px #000000;
+  }
+
+  .arena-grid {
+    background-image: 
+        linear-gradient(to right, rgba(171, 137, 131, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(171, 137, 131, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bloom-red {
+    box-shadow: 0 0 15px rgba(255, 180, 168, 0.3);
+  }
+
+  .flicker {
+    animation: flicker-anim 0.25s infinite;
+  }
+
+  @keyframes flicker-anim {
+    0% { opacity: 1; }
+    50% { opacity: 0.77; }
+    100% { opacity: 1; }
+  }
+
+  /* Custom styled monospaced retro scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #ffb4a8;
+  }
+}
+
+body {
+  background-color: #0c0c0c;
+  color: #e5e2e1;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
